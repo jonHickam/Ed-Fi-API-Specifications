@@ -1,0 +1,1311 @@
+# SPDX-License-Identifier: Apache-2.0
+# Licensed to the Ed-Fi Alliance under one or more agreements.
+# The Ed-Fi Alliance licenses this file to you under the Apache License, Version 2.0.
+# See the LICENSE and NOTICES files in the project root for more information.
+
+openapi: 3.0.4
+info:
+  title: Ed-Fi Validations API
+  description: DRAFT. The Ed-Fi Validations API lets source systems, such as a Student Information
+    System, retrieve the results of level 2 data validations (business rules evaluated asynchronously
+    after data is submitted to an Ed-Fi API), along with the validation rules and validation
+    runs that produced them. The baseline for this draft is the Wisconsin DPI Validations
+    API, per the Technical Advisory Group recommendation of 2026-06-24.
+  version: 1.0.0
+paths:
+  /ed-fi-xvalidations/ruleStatusDescriptors:
+    get:
+      tags:
+        - ruleStatusDescriptors
+      summary: Retrieves specific resources using the resource's property values (using the
+        "Get" pattern).
+      responses:
+        '200':
+          description: The requested resources were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RuleStatusDescriptor'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/ruleStatusDescriptors/{id}:
+    get:
+      tags:
+        - ruleStatusDescriptors
+      summary: Retrieves a specific resource using the resource's identifier (using the "Get
+        By Id" pattern).
+      parameters:
+        - name: id
+          in: path
+          description: A resource identifier that uniquely identifies the resource.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested resource was successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuleStatusDescriptor'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/runStatusDescriptors:
+    get:
+      tags:
+        - runStatusDescriptors
+      summary: Retrieves specific resources using the resource's property values (using the
+        "Get" pattern).
+      responses:
+        '200':
+          description: The requested resources were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RunStatusDescriptor'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/runStatusDescriptors/{id}:
+    get:
+      tags:
+        - runStatusDescriptors
+      summary: Retrieves a specific resource using the resource's identifier (using the "Get
+        By Id" pattern).
+      parameters:
+        - name: id
+          in: path
+          description: A resource identifier that uniquely identifies the resource.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested resource was successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunStatusDescriptor'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/severityDescriptors:
+    get:
+      tags:
+        - severityDescriptors
+      summary: Retrieves specific resources using the resource's property values (using the
+        "Get" pattern).
+      responses:
+        '200':
+          description: The requested resources were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SeverityDescriptor'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/severityDescriptors/{id}:
+    get:
+      tags:
+        - severityDescriptors
+      summary: Retrieves a specific resource using the resource's identifier (using the "Get
+        By Id" pattern).
+      parameters:
+        - name: id
+          in: path
+          description: A resource identifier that uniquely identifies the resource.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested resource was successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeverityDescriptor'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/validate:
+    get:
+      tags:
+        - validate
+      summary: Triggers a validation run.
+      responses:
+        '200':
+          description: The validation run was successfully triggered.
+          content:
+            application/json: {}
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/validationLogicTypeDescriptors:
+    get:
+      tags:
+        - validationLogicTypeDescriptors
+      summary: Retrieves specific resources using the resource's property values (using the
+        "Get" pattern).
+      responses:
+        '200':
+          description: The requested resources were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ValidationLogicTypeDescriptor'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/validationLogicTypeDescriptors/{id}:
+    get:
+      tags:
+        - validationLogicTypeDescriptors
+      summary: Retrieves a specific resource using the resource's identifier (using the "Get
+        By Id" pattern).
+      parameters:
+        - name: id
+          in: path
+          description: A resource identifier that uniquely identifies the resource.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested resource was successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationLogicTypeDescriptor'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/validationResults:
+    get:
+      tags:
+        - validationResults
+      summary: Retrieves specific resources using the resource's property values (using the
+        "Get" pattern).
+      parameters:
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: id
+          in: query
+          schema:
+            type: string
+        - name: resultIdentifier
+          in: query
+          description: The unique id for a validation result.
+          schema:
+            type: string
+        - name: runIdentifier
+          in: query
+          description: The unique Id for the run
+          schema:
+            type: string
+        - name: ruleIdentifier
+          in: query
+          description: The the unique Id for the validation rule.
+          schema:
+            type: string
+        - name: ruleSource
+          in: query
+          description: The source or origin of the rule.
+          schema:
+            type: string
+        - name: educationOrganizationId
+          in: query
+          description: The EducationOrganizationId for the organization the validation result
+            is for.
+          schema:
+            type: integer
+            format: int32
+        - name: studentUniqueId
+          in: query
+          description: The StudentUniqueId for the student the validation result is related
+            to.
+          schema:
+            type: string
+        - name: staffUniqueId
+          in: query
+          description: The StaffUniqueId for the staff the validation result is related to.
+          schema:
+            type: string
+        - name: namespace
+          in: query
+          description: The Namespace the validation result is for.
+          schema:
+            type: string
+        - name: resourceId
+          in: query
+          description: The resource identifier (id) of the Ed-Fi API resource that the validation
+            result is about, so that the resource is found at {resource}/{resourceId}. Earlier
+            Ed-Fi API guidelines called this identifier a UUID. Together with ruleIdentifier,
+            ruleSource and resource, it forms the result signature used to match results across
+            runs.
+          schema:
+            type: string
+        - name: resource
+          in: query
+          description: The Ed-Fi API resource that the validation result is about, as the
+            path segment {projectEndpointName}/{resourceCollectionName} used by the Discovery
+            API dependencies list, for example '/ed-fi/students'.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested resources were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ValidationResult'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/validationResults/{id}:
+    get:
+      tags:
+        - validationResults
+      summary: Retrieves a specific resource using the resource's identifier (using the "Get
+        By Id" pattern).
+      parameters:
+        - name: id
+          in: path
+          description: A resource identifier that uniquely identifies the resource.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested resource was successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationResult'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/validationRuleCategoryDescriptors:
+    get:
+      tags:
+        - validationRuleCategoryDescriptors
+      summary: Retrieves specific resources using the resource's property values (using the
+        "Get" pattern).
+      responses:
+        '200':
+          description: The requested resources were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ValidationRuleCategoryDescriptor'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/validationRuleCategoryDescriptors/{id}:
+    get:
+      tags:
+        - validationRuleCategoryDescriptors
+      summary: Retrieves a specific resource using the resource's identifier (using the "Get
+        By Id" pattern).
+      parameters:
+        - name: id
+          in: path
+          description: A resource identifier that uniquely identifies the resource.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested resource was successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationRuleCategoryDescriptor'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/validationRules:
+    get:
+      tags:
+        - validationRules
+      summary: Retrieves specific resources using the resource's property values (using the
+        "Get" pattern).
+      parameters:
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: id
+          in: query
+          schema:
+            type: string
+        - name: ruleIdentifier
+          in: query
+          description: The unique Id for a validation rule.
+          schema:
+            type: string
+        - name: ruleSource
+          in: query
+          description: The source or origin of the rule.
+          schema:
+            type: string
+        - name: ruleStatus
+          in: query
+          description: The current status of if the rule. Examples are 'Active', 'Under Analysis',
+            'Inactive', 'Deprecated'.
+          schema:
+            type: string
+        - name: validationRuleCategoryDescriptor
+          in: query
+          description: The subject-matter category of the validation rule.
+          schema:
+            type: string
+        - name: severityDescriptor
+          in: query
+          description: Whether the validation rule is a 'Warning', 'Minor Validation Error',
+            'Major Validation Error' or other value standardized by the API
+          schema:
+            type: string
+        - name: externalRuleId
+          in: query
+          description: Refers back to a unique identifier for this rule in another system
+            (such as a state-maintained repository of validation rules)
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested resources were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ValidationRule'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/validationRules/{id}:
+    get:
+      tags:
+        - validationRules
+      summary: Retrieves a specific resource using the resource's identifier (using the "Get
+        By Id" pattern).
+      parameters:
+        - name: id
+          in: path
+          description: A resource identifier that uniquely identifies the resource.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested resource was successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationRule'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/validationRuns:
+    get:
+      tags:
+        - validationRuleRuns
+      summary: Retrieves specific resources using the resource's property values (using the
+        "Get" pattern).
+      parameters:
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: id
+          in: query
+          schema:
+            type: string
+        - name: runIdentifier
+          in: query
+          description: The unique Id for a run
+          schema:
+            type: string
+        - name: host
+          in: query
+          description: The name of the Host or ODS that was evaluated in a run
+          schema:
+            type: string
+        - name: validationEngine
+          in: query
+          description: A reference to the validation engine that was responsible for this
+            run
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested resources were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ValidationRuleRun'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+  /ed-fi-xvalidations/validationRuns/{id}:
+    get:
+      tags:
+        - validationRuleRuns
+      summary: Retrieves a specific resource using the resource's identifier (using the "Get
+        By Id" pattern).
+      parameters:
+        - name: id
+          in: path
+          description: A resource identifier that uniquely identifies the resource.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested resource was successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationRuleRun'
+        '400':
+          description: Bad Request. The request was invalid and cannot be completed. See the
+            response body for specific validation errors. This will typically be an issue
+            with the query parameters or their values.
+          content:
+            application/json: {}
+        '401':
+          description: Unauthorized. The request requires authentication. The OAuth bearer
+            token was either not provided or is invalid. The operation may succeed once authentication
+            has been successfully completed.
+        '403':
+          description: Forbidden. The request cannot be completed in the current authorization
+            context. Contact your administrator if you believe this operation should be allowed.
+        '404':
+          description: The resource could not be found.
+        '500':
+          description: An unhandled error occurred on the server. See the response body for
+            details.
+          content:
+            application/json: {}
+components:
+  schemas:
+    RuleStatusDescriptor:
+      required:
+        - codeValue
+        - namespace
+        - ruleStatusDescriptorId
+        - shortDescription
+      type: object
+      properties:
+        id:
+          type: string
+        ruleStatusDescriptorId:
+          type: integer
+          description: A unique identifier used as Primary Key, not derived from business
+            logic, when acting as Foreign Key, references the parent table.
+          format: int32
+        codeValue:
+          maxLength: 50
+          type: string
+          description: A code or abbreviation that is used to refer to the descriptor.
+        description:
+          maxLength: 1024
+          type: string
+          description: The description of the descriptor.
+        effectiveBeginDate:
+          type: string
+          description: The beginning date of the period when the descriptor is in effect.
+            If omitted, the default is immediate effectiveness.
+          format: date-time
+        effectiveEndDate:
+          type: string
+          description: The end date of the period when the descriptor is in effect.
+          format: date-time
+        namespace:
+          maxLength: 255
+          type: string
+          description: A globally unique namespace that identifies this descriptor set. Author
+            is strongly encouraged to use the Universal Resource Identifier (http, ftp, file,
+            etc.) for the source of the descriptor definition. Best practice is for this source
+            to be the descriptor file itself, so that it can be machine-readable and be fetched
+            in real-time, if necessary.
+        priorDescriptorId:
+          type: integer
+          description: A unique identifier used as Primary Key, not derived from business
+            logic, when acting as Foreign Key, references the parent table.
+          format: int32
+        shortDescription:
+          maxLength: 75
+          type: string
+          description: A shortened description for the descriptor.
+    RunStatusDescriptor:
+      required:
+        - codeValue
+        - namespace
+        - runStatusDescriptorId
+        - shortDescription
+      type: object
+      properties:
+        id:
+          type: string
+        runStatusDescriptorId:
+          type: integer
+          description: A unique identifier used as Primary Key, not derived from business
+            logic, when acting as Foreign Key, references the parent table.
+          format: int32
+        codeValue:
+          maxLength: 50
+          type: string
+          description: A code or abbreviation that is used to refer to the descriptor.
+        description:
+          maxLength: 1024
+          type: string
+          description: The description of the descriptor.
+        effectiveBeginDate:
+          type: string
+          description: The beginning date of the period when the descriptor is in effect.
+            If omitted, the default is immediate effectiveness.
+          format: date-time
+        effectiveEndDate:
+          type: string
+          description: The end date of the period when the descriptor is in effect.
+          format: date-time
+        namespace:
+          maxLength: 255
+          type: string
+          description: A globally unique namespace that identifies this descriptor set. Author
+            is strongly encouraged to use the Universal Resource Identifier (http, ftp, file,
+            etc.) for the source of the descriptor definition. Best practice is for this source
+            to be the descriptor file itself, so that it can be machine-readable and be fetched
+            in real-time, if necessary.
+        priorDescriptorId:
+          type: integer
+          description: A unique identifier used as Primary Key, not derived from business
+            logic, when acting as Foreign Key, references the parent table.
+          format: int32
+        shortDescription:
+          maxLength: 75
+          type: string
+          description: A shortened description for the descriptor.
+    SeverityDescriptor:
+      required:
+        - codeValue
+        - namespace
+        - severityDescriptorId
+        - shortDescription
+      type: object
+      properties:
+        id:
+          type: string
+        severityDescriptorId:
+          type: integer
+          description: A unique identifier used as Primary Key, not derived from business
+            logic, when acting as Foreign Key, references the parent table.
+          format: int32
+        codeValue:
+          maxLength: 50
+          type: string
+          description: A code or abbreviation that is used to refer to the descriptor.
+        description:
+          maxLength: 1024
+          type: string
+          description: The description of the descriptor.
+        effectiveBeginDate:
+          type: string
+          description: The beginning date of the period when the descriptor is in effect.
+            If omitted, the default is immediate effectiveness.
+          format: date-time
+        effectiveEndDate:
+          type: string
+          description: The end date of the period when the descriptor is in effect.
+          format: date-time
+        namespace:
+          maxLength: 255
+          type: string
+          description: A globally unique namespace that identifies this descriptor set. Author
+            is strongly encouraged to use the Universal Resource Identifier (http, ftp, file,
+            etc.) for the source of the descriptor definition. Best practice is for this source
+            to be the descriptor file itself, so that it can be machine-readable and be fetched
+            in real-time, if necessary.
+        priorDescriptorId:
+          type: integer
+          description: A unique identifier used as Primary Key, not derived from business
+            logic, when acting as Foreign Key, references the parent table.
+          format: int32
+        shortDescription:
+          maxLength: 75
+          type: string
+          description: A shortened description for the descriptor.
+    ValidationLogicTypeDescriptor:
+      required:
+        - codeValue
+        - namespace
+        - shortDescription
+        - validationLogicTypeDescriptorId
+      type: object
+      properties:
+        id:
+          type: string
+        validationLogicTypeDescriptorId:
+          type: integer
+          description: A unique identifier used as Primary Key, not derived from business
+            logic, when acting as Foreign Key, references the parent table.
+          format: int32
+        codeValue:
+          maxLength: 50
+          type: string
+          description: A code or abbreviation that is used to refer to the descriptor.
+        description:
+          maxLength: 1024
+          type: string
+          description: The description of the descriptor.
+        effectiveBeginDate:
+          type: string
+          description: The beginning date of the period when the descriptor is in effect.
+            If omitted, the default is immediate effectiveness.
+          format: date-time
+        effectiveEndDate:
+          type: string
+          description: The end date of the period when the descriptor is in effect.
+          format: date-time
+        namespace:
+          maxLength: 255
+          type: string
+          description: A globally unique namespace that identifies this descriptor set. Author
+            is strongly encouraged to use the Universal Resource Identifier (http, ftp, file,
+            etc.) for the source of the descriptor definition. Best practice is for this source
+            to be the descriptor file itself, so that it can be machine-readable and be fetched
+            in real-time, if necessary.
+        priorDescriptorId:
+          type: integer
+          description: A unique identifier used as Primary Key, not derived from business
+            logic, when acting as Foreign Key, references the parent table.
+          format: int32
+        shortDescription:
+          maxLength: 75
+          type: string
+          description: A shortened description for the descriptor.
+      description: This descriptor describes the type of validation logic
+    Link:
+      title: link
+      type: object
+      properties:
+        rel:
+          type: string
+          description: Describes the nature of the relationship to the referenced resource
+        href:
+          type: string
+          description: The URL to the related resource
+    ValidationRuleReference:
+      type: object
+      properties:
+        ruleIdentifier:
+          type: string
+          description: The unique Id for a validation rule.
+        ruleSource:
+          type: string
+          description: The source or origin of the rule.
+        link:
+          allOf:
+            - $ref: '#/components/schemas/Link'
+          readOnly: true
+    ValidationRuleRunReference:
+      type: object
+      properties:
+        runIdentifier:
+          type: string
+          description: This is a unique Id for each run
+        link:
+          allOf:
+            - $ref: '#/components/schemas/Link'
+          readOnly: true
+    EducationOrganizationReference:
+      title: edFi_educationOrganizationReference
+      required:
+        - educationOrganizationId
+      type: object
+      properties:
+        educationOrganizationId:
+          type: integer
+          description: The identifier assigned to an education organization.
+          format: int32
+        link:
+          allOf:
+            - $ref: '#/components/schemas/Link'
+          readOnly: true
+    StudentReference:
+      title: edFi_studentReference
+      required:
+        - studentUniqueId
+      type: object
+      properties:
+        studentUniqueId:
+          type: string
+          description: A unique alphanumeric code assigned to a student.
+        link:
+          allOf:
+            - $ref: '#/components/schemas/Link'
+          readOnly: true
+    StaffReference:
+      title: edFi_staffReference
+      required:
+        - staffUniqueId
+      type: object
+      properties:
+        staffUniqueId:
+          type: string
+          description: A unique alphanumeric code assigned to a staff.
+        link:
+          allOf:
+            - $ref: '#/components/schemas/Link'
+          readOnly: true
+    AdditionalContext:
+      type: object
+      properties:
+        identificationCode:
+          maxLength: 1024
+          type: string
+          description: Custom data element which provides additional context for the result.
+        customizationValue:
+          maxLength: 4000
+          type: string
+          description: Additional context for the result.
+    ValidationResult:
+      required:
+        - educationOrganizationReference
+        - resultIdentifier
+        - validationRuleReference
+      type: object
+      properties:
+        id:
+          type: string
+        resultIdentifier:
+          maxLength: 100
+          type: string
+          description: An artificial identifier for this validation result. A later run that
+            flags the same issue produces a new resultIdentifier, so it must not be used to
+            match results across runs; use the result signature instead.
+        validationRuleReference:
+          allOf:
+            - $ref: '#/components/schemas/ValidationRuleReference'
+          description: This refers (foreign key) back up to the validation rule run.
+        validationRuleRunReference:
+          allOf:
+            - $ref: '#/components/schemas/ValidationRuleRunReference'
+          description: This is a unique id that points back to the validation rule that caused
+            the result to be produced.
+        resourceId:
+          maxLength: 255
+          type: string
+          description: The resource identifier (id) of the Ed-Fi API resource that the validation
+            result is about, so that the resource is found at {resource}/{resourceId}. Earlier
+            Ed-Fi API guidelines called this identifier a UUID. Together with ruleIdentifier,
+            ruleSource and resource, it forms the result signature used to match results across
+            runs.
+        resource:
+          maxLength: 128
+          type: string
+          description: The Ed-Fi API resource that the validation result is about, as the
+            path segment {projectEndpointName}/{resourceCollectionName} used by the Discovery
+            API dependencies list, for example '/ed-fi/students'.
+        educationOrganizationReference:
+          allOf:
+            - $ref: '#/components/schemas/EducationOrganizationReference'
+          description: Along with NameSpace, This is useful for limiting what systems can
+            consume the validation results and routing the validation results within the consuming
+            system.
+        studentReference:
+          allOf:
+            - $ref: '#/components/schemas/StudentReference'
+          description: Reference back to an EdFi student object, when applicable for that
+            validation
+        staffReference:
+          allOf:
+            - $ref: '#/components/schemas/StaffReference'
+          description: Reference back to an EdFi staff object, when applicable for that validation
+        namespace:
+          maxLength: 255
+          type: string
+          description: Along with EducationOrganization, this can be used for limiting what
+            systems can consume the validation results and routing the validation results
+            within the consuming system.
+        additionalContext:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdditionalContext'
+          description: Includes the details that were used in the evaluation of the validation
+            rule.
+      description: This is the actual results from the validation rule.
+    ValidationRuleRun:
+      required:
+        - runIdentifier
+        - runStartDateTime
+        - runStatusDescriptor
+      type: object
+      properties:
+        id:
+          type: string
+        runIdentifier:
+          maxLength: 100
+          type: string
+          description: This is a unique Id for each run
+        runStartDateTime:
+          type: string
+          description: This is time that the validation run was started.
+          format: date-time
+        runFinishDateTime:
+          type: string
+          description: This is the time the validation run finished.
+          format: date-time
+        runStatusDescriptor:
+          maxLength: 306
+          type: string
+          description: This will denote the status of the validation run.  Possible values
+            include 'Running','Finished','Stopped-manual','Stopped-Error'
+        host:
+          maxLength: 100
+          type: string
+          description: The name of the Host or ODS that was evaluated in this run
+        validationEngine:
+          maxLength: 100
+          type: string
+          description: A reference to the validation engine that was responsible for this
+            run
+        educationOrganizationReference:
+          allOf:
+            - $ref: '#/components/schemas/EducationOrganizationReference'
+          description: Organization for which the run was executed.
+      description: This element will track the runs of the validation rules.
+    ValidationRule:
+      required:
+        - description
+        - ruleIdentifier
+        - ruleSource
+        - ruleStatusDescriptor
+        - severityDescriptor
+      type: object
+      properties:
+        id:
+          type: string
+        ruleIdentifier:
+          maxLength: 100
+          type: string
+          description: This is the unique Id for a validation rule.
+        ruleSource:
+          maxLength: 100
+          type: string
+          description: The source or origin of the rule.
+        helpUrl:
+          maxLength: 255
+          type: string
+          description: A link to more information about the rule and how to resolve it.
+        shortDescription:
+          maxLength: 1024
+          type: string
+          description: This is non-structured ASCII text that will include the short details
+            that were used in the evaluation of the validation rule.
+        description:
+          maxLength: 4000
+          type: string
+          description: This is non-structured ASCII text that will include the details that
+            were used in the evaluation of the validation rule.
+        ruleStatusDescriptor:
+          maxLength: 50
+          type: string
+          description: The current status of if the rule. Examples are 'Active', 'Under Analysis',
+            'Inactive', 'Deprecated'.
+        validationRuleCategoryDescriptor:
+          maxLength: 306
+          type: string
+          description: The subject-matter category of the validation rule, such as 'Student
+            Demographics', 'Special Education', or 'Attendance'.
+        severityDescriptor:
+          maxLength: 306
+          type: string
+          description: This specifies whether the validation rule is a 'Warning', 'Minor Validation
+            Error', 'Major Validation Error' or other value standardized by the API
+        externalRuleId:
+          maxLength: 100
+          type: string
+          description: Refers back to a unique identifier for this rule in another system
+            (such as a state-maintained repository of validation rules)
+        validationLogicTypeDescriptor:
+          maxLength: 306
+          type: string
+          description: Specifies the language that the validation logic is represented in,
+            ie SQL or Pseudo-code
+        validationLogic:
+          maxLength: 4000
+          type: string
+          description: Has the actual code or pseudo-code that is used to find validation
+            errors.
+      description: Logic which identifies errors within the data or which require further
+        investigation.
+    ValidationRuleCategoryDescriptor:
+      required:
+        - codeValue
+        - namespace
+        - validationRuleCategoryDescriptorId
+        - shortDescription
+      type: object
+      properties:
+        id:
+          type: string
+        validationRuleCategoryDescriptorId:
+          type: integer
+          description: A unique identifier used as Primary Key, not derived from business
+            logic, when acting as Foreign Key, references the parent table.
+          format: int32
+        codeValue:
+          maxLength: 50
+          type: string
+          description: A code or abbreviation that is used to refer to the descriptor.
+        description:
+          maxLength: 1024
+          type: string
+          description: The description of the descriptor.
+        effectiveBeginDate:
+          type: string
+          description: The beginning date of the period when the descriptor is in effect.
+            If omitted, the default is immediate effectiveness.
+          format: date-time
+        effectiveEndDate:
+          type: string
+          description: The end date of the period when the descriptor is in effect.
+          format: date-time
+        namespace:
+          maxLength: 255
+          type: string
+          description: A globally unique namespace that identifies this descriptor set. Author
+            is strongly encouraged to use the Universal Resource Identifier (http, ftp, file,
+            etc.) for the source of the descriptor definition. Best practice is for this source
+            to be the descriptor file itself, so that it can be machine-readable and be fetched
+            in real-time, if necessary.
+        priorDescriptorId:
+          type: integer
+          description: A unique identifier used as Primary Key, not derived from business
+            logic, when acting as Foreign Key, references the parent table.
+          format: int32
+        shortDescription:
+          maxLength: 75
+          type: string
+          description: A shortened description for the descriptor.
+  securitySchemes:
+    oauth2_client_credentials:
+      type: oauth2
+      description: Ed-Fi ODS/API OAuth 2.0 Client Credentials Grant Type authorization
+      flows:
+        clientCredentials:
+          tokenUrl: /oauth/token
+          scopes: {}
+security:
+  - oauth2_client_credentials: []
